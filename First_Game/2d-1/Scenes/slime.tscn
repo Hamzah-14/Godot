@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://daevrq6ghxgl2"]
+
+[ext_resource type="Script" uid="uid://cywpywxeftv8f" path="res://Scripts/slime.gd" id="1_4l1t8"]
+[ext_resource type="Texture2D" uid="uid://q6t7biwrd636" path="res://Assets/sprites/slime_green.png" id="1_5jc4t"]
+[ext_resource type="PackedScene" uid="uid://dvqoi1aul0of2" path="res://Scenes/killzone.tscn" id="2_4l1t8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aiwxb"]
+size = Vector2(11, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppcr1"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jayke"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2002g"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bratd"]
+atlas = ExtResource("1_5jc4t")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5b0gg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppcr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jayke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2002g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bratd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_da4t2"]
+size = Vector2(10, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aiwxb"]
+radius = 200.0
+
+[node name="Slime" type="CharacterBody2D" unique_id=652571421]
+script = ExtResource("1_4l1t8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2002090095]
+position = Vector2(0.5, 4.5)
+shape = SubResource("RectangleShape2D_aiwxb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1729979730]
+sprite_frames = SubResource("SpriteFrames_5b0gg")
+autoplay = "default"
+frame = 2
+frame_progress = 0.909784
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=214463458]
+position = Vector2(0, 3)
+target_position = Vector2(-10, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=125471799]
+position = Vector2(0, 3)
+target_position = Vector2(10, 0)
+
+[node name="Killzone" parent="." unique_id=1894551508 instance=ExtResource("2_4l1t8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1861414529]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_da4t2")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=1421982320]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=1934449652]
+shape = SubResource("CircleShape2D_aiwxb")
+
+[connection signal="body_entered" from="DetectionZone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="DetectionZone" to="." method="_on_detection_zone_body_exited"]
